@@ -1,0 +1,8 @@
+{
+  "name": "Vaena - Intelligent Automation",
+  "description": "Deploy intelligent 24/7 digital workforce agents to answer calls, manage projects, and autopilot business operations.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
