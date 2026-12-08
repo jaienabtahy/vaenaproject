@@ -9,9 +9,11 @@ import { AboutSection } from './components/AboutSection';
 import { Marquee } from './components/Marquee';
 import { ContactFooter } from './components/ContactFooter';
 import { AuditModal } from './components/AuditModal';
+import { AdminLeadsModal } from './components/AdminLeadsModal';
 
 export const App: React.FC = () => {
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
 
   const openAuditModal = () => setIsAuditModalOpen(true);
   const closeAuditModal = () => setIsAuditModalOpen(false);
@@ -28,10 +30,17 @@ export const App: React.FC = () => {
         <ProcessSection />
         <AboutSection />
         <Marquee />
-        <ContactFooter onOpenAudit={openAuditModal} />
+        <ContactFooter
+          onOpenAudit={openAuditModal}
+          onOpenAdmin={() => setIsAdminModalOpen(true)}
+        />
       </div>
 
       <AuditModal isOpen={isAuditModalOpen} onClose={closeAuditModal} />
+      <AdminLeadsModal
+        isOpen={isAdminModalOpen}
+        onClose={() => setIsAdminModalOpen(false)}
+      />
     </div>
   );
 };

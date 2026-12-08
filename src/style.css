@@ -1464,6 +1464,16 @@ main.hero-section::after {
   color: #777777;
 }
 
+.contact-email-link {
+  color: #aaaaaa;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-email-link:hover {
+  color: #ffffff;
+}
+
 .contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -1763,6 +1773,252 @@ main.hero-section::after {
 
 .modal-success-actions .lets-talk-button {
   margin-top: 0;
+}
+
+.modal-error {
+  margin: 4px 0 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.modal-phone-highlight {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.modal-inline-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-nav-button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Error Boundary Fallback */
+.error-boundary-shell {
+  min-height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.error-boundary-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 36px 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(16, 16, 18, 0.85);
+  text-align: center;
+}
+
+.error-boundary-card h2 {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.error-boundary-card p {
+  font-size: 14px;
+  color: #aaaaaa;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.error-boundary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.error-boundary-actions .modal-submit-button {
+  margin-top: 0;
+}
+
+/* Team Admin Leads Modal */
+.admin-modal-container {
+  max-width: 680px;
+}
+
+.admin-auth-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-auth-box .modal-subtitle {
+  margin-bottom: 8px;
+}
+
+.admin-auth-box .modal-submit-button {
+  max-width: 280px;
+}
+
+.admin-leads-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-user-label {
+  font-size: 12px;
+  color: #888888;
+  word-break: break-all;
+}
+
+.admin-signout-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.admin-signout-btn:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.admin-empty {
+  text-align: center;
+  color: #888888;
+  font-size: 14px;
+  padding: 28px 12px;
+}
+
+.admin-leads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-lead-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: left;
+}
+
+.admin-lead-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-lead-biz {
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 2px 0;
+}
+
+.admin-lead-person {
+  font-size: 13px;
+  color: #aaaaaa;
+  margin: 0;
+}
+
+.admin-status-select {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  text-transform: capitalize;
+  padding: 5px 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.admin-status-select option {
+  background-color: #141416;
+  color: #ffffff;
+}
+
+.admin-lead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 12px;
+  color: #888888;
+  word-break: break-word;
+}
+
+.admin-lead-notes {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #cccccc;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.admin-lead-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.admin-lead-date {
+  font-size: 11px;
+  color: #666666;
+}
+
+.admin-delete-btn {
+  background: transparent;
+  border: none;
+  color: #888888;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 6px;
+  transition: color 0.2s ease;
+}
+
+.admin-delete-btn:hover {
+  color: #ffffff;
 }
 
 /* Desktop Enhancements (Mobile-First >= 768px) */

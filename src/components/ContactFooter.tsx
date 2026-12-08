@@ -4,13 +4,19 @@ import { useReveal } from '../hooks/useReveal';
 
 interface ContactFooterProps {
   onOpenAudit: () => void;
+  onOpenAdmin: () => void;
 }
 
 const SMS_LINK =
   'sms:+16464048118?&body=Hi%20Vaena%2C%20interested%20in%20a%20free%20audit.';
 const TEL_LINK = 'tel:+16464048118';
+const EMAIL_LINK =
+  'mailto:info@vaena.org?subject=Free%20Operational%20Audit%20Inquiry';
 
-export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAudit }) => {
+export const ContactFooter: React.FC<ContactFooterProps> = ({
+  onOpenAudit,
+  onOpenAdmin,
+}) => {
   const { ref, isVisible } = useReveal<HTMLElement>();
 
   return (
@@ -33,6 +39,9 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAudit }) => 
           <a href={TEL_LINK} className="contact-btn-outline">
             Call
           </a>
+          <a href={EMAIL_LINK} className="contact-btn-outline">
+            Email
+          </a>
           <button
             type="button"
             onClick={onOpenAudit}
@@ -43,7 +52,12 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAudit }) => 
         </div>
 
         <div className="contact-meta-row">
-          <p className="contact-copy">&copy; 2026 Vaena &middot; Queens, NY</p>
+          <p className="contact-copy">
+            &copy; 2026 Vaena &middot; Queens, NY &middot;{' '}
+            <a href="mailto:info@vaena.org" className="contact-email-link">
+              info@vaena.org
+            </a>
+          </p>
           <nav className="contact-links" aria-label="Footer navigation">
             <a href="#problem" className="contact-nav-link">
               Problem
@@ -60,6 +74,13 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAudit }) => 
             <a href="#about" className="contact-nav-link">
               About
             </a>
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="contact-nav-link contact-nav-button"
+            >
+              Team
+            </button>
           </nav>
         </div>
       </div>

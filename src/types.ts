@@ -35,3 +35,11 @@ export interface AuditFormData {
   industry: string;
   notes: string;
 }
+
+export type AuditRequestStatus = 'new' | 'contacted' | 'booked' | 'archived';
+
+export interface AuditRequestRecord extends AuditFormData {
+  id: string;
+  status: AuditRequestStatus;
+  createdAtMs: number | null;
+}

@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "AuditRequest": {
+      "title": "AuditRequest",
+      "description": "Free operational audit submission sent by a prospective local business via the website modal.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Full name of the requester.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Work email address of the requester.",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the requester.",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Company or business name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "primaryChallenge": {
+          "type": "string",
+          "description": "Selected primary bottleneck.",
+          "enum": [
+            "Getting new clients (Find)",
+            "Missed calls & follow-ups (Catch)",
+            "Website / Google / Instagram (Show)",
+            "Not sure, audit everything"
+          ]
+        },
+        "industry": {
+          "type": "string",
+          "description": "Selected business industry.",
+          "enum": [
+            "Real estate",
+            "Contractor / restoration",
+            "Restaurant",
+            "Local shop",
+            "Other"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional operational context notes.",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "description": "Lead triage status.",
+          "enum": [
+            "new",
+            "contacted",
+            "booked",
+            "archived"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-validated creation timestamp."
+        }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "phone",
+        "businessName",
+        "primaryChallenge",
+        "industry",
+        "notes",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Vaena administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/auditRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/AuditRequest"
+      },
+      "description": "Publicly writable (create-only, validated, status='new') and admin-only readable/updatable/deletable audit lead submissions."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Lookup table for authorized Vaena team administrators."
+    }
+  }
+}

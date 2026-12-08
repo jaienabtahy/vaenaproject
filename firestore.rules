@@ -1,0 +1,114 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'TareqAlam94@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidAuditRequest(data) {
+      return data.keys().hasAll([
+        'fullName',
+        'email',
+        'phone',
+        'businessName',
+        'primaryChallenge',
+        'industry',
+        'notes',
+        'status',
+        'createdAt'
+      ]) && data.keys().hasOnly([
+        'fullName',
+        'email',
+        'phone',
+        'businessName',
+        'primaryChallenge',
+        'industry',
+        'notes',
+        'status',
+        'createdAt'
+      ])
+      && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 120 && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+      && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30
+      && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 120
+      && data.primaryChallenge is string && data.primaryChallenge in [
+        'Getting new clients (Find)',
+        'Missed calls & follow-ups (Catch)',
+        'Website / Google / Instagram (Show)',
+        'Not sure, audit everything'
+      ]
+      && data.industry is string && data.industry in [
+        'Real estate',
+        'Contractor / restoration',
+        'Restaurant',
+        'Local shop',
+        'Other'
+      ]
+      && data.notes is string && data.notes.size() <= 1000
+      && data.status is string && data.status in ['new', 'contacted', 'booked', 'archived']
+      && data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'createdAt'])
+        && data.keys().hasOnly(['email', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120 && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.createdAt is timestamp;
+    }
+
+    match /auditRequests/{requestId} {
+      allow get: if isValidId(requestId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(requestId)
+        && isValidAuditRequest(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(requestId)
+        && isValidAuditRequest(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId)
+        && isAdmin()
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+  }
+}
