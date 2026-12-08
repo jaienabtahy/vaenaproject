@@ -45,7 +45,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
 
   const buildSmsHref = () => {
     const lines = [
-      `Hi Jaien, I'd like a free audit for my business.`,
+      `Hi Vaena, interested in a free audit.`,
       `Name: ${formData.fullName}`,
       `Business: ${formData.businessName}`,
       `Industry: ${formData.industry}`,
@@ -56,7 +56,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
     if (formData.notes.trim()) {
       lines.push(`Notes: ${formData.notes.trim()}`);
     }
-    return `sms:+13474222073?&body=${encodeURIComponent(lines.join('\n'))}`;
+    return `sms:+16464048118?&body=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -94,7 +94,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
               <h3 id="audit-modal-title">Book Your Free Operational Audit</h3>
             </div>
             <p className="modal-subtitle">
-              Tell me about your business and I&apos;ll send over a personalized plan for finding more clients and catching every call.
+              Tell us about your business and we&apos;ll send over a personalized plan for finding more clients and catching every call.
             </p>
 
             <form onSubmit={handleSubmit} className="audit-form">
@@ -182,7 +182,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
                 <textarea
                   id="notes"
                   rows={3}
-                  placeholder="Tell me about how customers reach you today or where leads slip through..."
+                  placeholder="Tell us about how customers reach you today or where leads slip through..."
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 />
@@ -192,7 +192,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
                 type="submit"
                 className="button modal-submit-button"
               >
-                Text Audit Request to Jaien
+                Text Audit Request to Vaena
               </button>
             </form>
           </div>

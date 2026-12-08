@@ -8,14 +8,14 @@ const steps: ProcessStep[] = [
     number: '01',
     title: 'Free audit',
     description:
-      'I look at how you get customers today and find where they slip through.',
+      'We look at how you get customers today and find where they slip through.',
     featured: true,
   },
   {
     number: '02',
     title: 'Set up',
     description:
-      'I build your setup around how you already work, usually within a week.',
+      'We build your setup around how you already work, usually within a week.',
   },
   {
     number: '03',

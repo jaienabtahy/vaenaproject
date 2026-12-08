@@ -7,8 +7,8 @@ interface ContactFooterProps {
 }
 
 const SMS_LINK =
-  'sms:+13474222073?&body=Hi%20Jaien%2C%20I%27d%20like%20a%20free%20audit%20for%20my%20business.';
-const TEL_LINK = 'tel:+13474222073';
+  'sms:+16464048118?&body=Hi%20Vaena%2C%20interested%20in%20a%20free%20audit.';
+const TEL_LINK = 'tel:+16464048118';
 
 export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAudit }) => {
   const { ref, isVisible } = useReveal<HTMLElement>();
@@ -28,7 +28,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAudit }) => 
 
         <div className="contact-actions">
           <a href={SMS_LINK} className="contact-btn-primary">
-            Text me
+            Text us
           </a>
           <a href={TEL_LINK} className="contact-btn-outline">
             Call

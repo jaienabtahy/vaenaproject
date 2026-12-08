@@ -22,7 +22,7 @@ const CALL_CONFIGS: Record<
       { speaker: 'Caller', text: 'Hi, do you have time for an estimate this week?' },
       {
         speaker: 'Vaena',
-        text: 'Yes! I have Thursday at 10am or Friday at 2pm. Which works?',
+        text: 'Yes! We have Thursday at 10am or Friday at 2pm. Which works?',
       },
       { speaker: 'Caller', text: 'Thursday works.' },
       { speaker: 'Vaena', text: "Booked. You'll get a confirmation text now." },
@@ -56,7 +56,7 @@ const CALL_CONFIGS: Record<
       { speaker: 'Sarah', text: 'Yes, Saturday morning works!' },
       {
         speaker: 'Vaena',
-        text: "Perfect. Booked you for Sat 11:00 AM. I'll text you the address.",
+        text: "Perfect. Booked you for Sat 11:00 AM. We'll text you the address.",
       },
     ],
     confirmation: 'Sat 11:00 AM · Showing booked ✓',
@@ -67,7 +67,7 @@ const CALL_CONFIGS: Record<
       { speaker: 'Caller', text: 'Hi, do you have any openings today?' },
       {
         speaker: 'Vaena',
-        text: 'Yes! We have a 3pm opening. Want me to book it?',
+        text: 'Yes! We have a 3pm opening. Want us to book it?',
       },
       { speaker: 'Caller', text: 'Yes please.' },
     ],

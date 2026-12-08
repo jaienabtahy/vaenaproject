@@ -19,14 +19,15 @@ export const AboutSection: React.FC = () => {
         </h2>
 
         <p className="about-editorial">
-          Vaena is run by Jaien, a{' '}
-          <span className="ed-pill about-inline-pill">data scientist</span> from{' '}
-          <span className="ed-pill about-inline-pill">Queens, NY</span>. I&apos;ve
-          built AI and data systems for{' '}
-          <span className="ed-pill about-inline-pill">engineering</span> and{' '}
-          <span className="ed-pill about-inline-pill">restoration</span>{' '}
-          companies, and now I help local businesses get more customers without
-          hiring more staff.
+          Vaena is a{' '}
+          <span className="ed-pill about-inline-pill">Queens-based</span> studio
+          that helps{' '}
+          <span className="ed-pill about-inline-pill">local businesses</span> get
+          more customers without hiring more staff. We combine{' '}
+          <span className="ed-pill about-inline-pill">AI</span>,{' '}
+          <span className="ed-pill about-inline-pill">automation</span>, and{' '}
+          <span className="ed-pill about-inline-pill">design</span> to make small
+          businesses look, sound, and run like big ones.
         </p>
       </div>
     </section>

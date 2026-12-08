@@ -19,6 +19,7 @@ export const Header: React.FC = () => {
   const [logoError, setLogoError] = useState(false);
   const [activeId, setActiveId] = useState<string>('hero');
 
+  const headerRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pillRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const clickScrollTimeoutRef = useRef<number | null>(null);
@@ -42,7 +43,44 @@ export const Header: React.FC = () => {
     centerActivePill(activeId);
   }, [activeId, centerActivePill]);
 
-  // Observe all existing sections to keep the active pill in sync while scrolling
+  // Determine which section currently occupies the top reading line just below the sticky header
+  const syncActiveSection = useCallback(() => {
+    if (isManualScrollRef.current) return;
+
+    const elements = NAV_SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (elements.length === 0) return;
+
+    const scrollY = window.scrollY || window.pageYOffset;
+    if (scrollY <= 20) {
+      setActiveId('hero');
+      return;
+    }
+
+    const docHeight = document.documentElement.scrollHeight;
+    if (window.innerHeight + scrollY >= docHeight - 24) {
+      setActiveId('contact');
+      return;
+    }
+
+    const headerHeight =
+      headerRef.current?.getBoundingClientRect().height ?? 96;
+    const triggerY = Math.max(headerHeight + 28, 112);
+
+    let currentId = elements[0].id;
+    for (const el of elements) {
+      if (el.getBoundingClientRect().top <= triggerY) {
+        currentId = el.id;
+      } else {
+        break;
+      }
+    }
+
+    setActiveId(currentId);
+  }, []);
+
+  // Observe all sections via IntersectionObserver + rAF scroll sync for accurate up/down tracking
   useEffect(() => {
     const elements = NAV_SECTIONS.map((s) => document.getElementById(s.id)).filter(
       (el): el is HTMLElement => el !== null
@@ -50,51 +88,44 @@ export const Header: React.FC = () => {
 
     if (elements.length === 0) return;
 
+    let rafId: number | null = null;
+    const scheduleSync = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        syncActiveSection();
+      });
+    };
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (isManualScrollRef.current) return;
-
-        // Pick the topmost intersecting section inside the upper-mid reading band
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        }
+      () => {
+        scheduleSync();
       },
       {
-        rootMargin: '-96px 0px -55% 0px',
-        threshold: 0,
+        rootMargin: '-88px 0px -55% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
       }
     );
 
     elements.forEach((el) => observer.observe(el));
 
-    // Edge guards for top-of-page and bottom-of-page scroll positions
-    const handleScrollBounds = () => {
-      if (isManualScrollRef.current) return;
-      const scrollY = window.scrollY || window.pageYOffset;
-      if (scrollY <= 30) {
-        setActiveId('hero');
-      } else if (
-        window.innerHeight + scrollY >=
-        document.documentElement.scrollHeight - 24
-      ) {
-        setActiveId('contact');
-      }
-    };
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
 
-    window.addEventListener('scroll', handleScrollBounds, { passive: true });
+    syncActiveSection();
 
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', handleScrollBounds);
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
       if (clickScrollTimeoutRef.current !== null) {
         window.clearTimeout(clickScrollTimeoutRef.current);
       }
     };
-  }, []);
+  }, [syncActiveSection]);
 
   const navigateToSection = (id: string) => {
     setActiveId(id);
@@ -105,6 +136,7 @@ export const Header: React.FC = () => {
     }
     clickScrollTimeoutRef.current = window.setTimeout(() => {
       isManualScrollRef.current = false;
+      syncActiveSection();
     }, 800);
 
     if (id === 'hero') {
@@ -119,7 +151,7 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="sticky-nav-shell">
+    <header ref={headerRef} className="sticky-nav-shell">
       <div className="nav-inner">
         <div className="logo">
           <a
