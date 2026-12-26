@@ -67,7 +67,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
     if (data.notes.trim()) {
       lines.push(`Notes: ${data.notes.trim()}`);
     }
-    return `sms:+16464048118?&body=${encodeURIComponent(lines.join('\n'))}`;
+    return `sms:+13472947083?&body=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -138,7 +138,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
       setErrorMessage(
         error instanceof LeadError
           ? error.message
-          : "That didn't go through. Text (646) 404-8118 or email info@vaena.org and we will get right back to you."
+          : "That didn't go through. Text (347) 294-7083 or email info@vaena.org and we will get right back to you."
       );
     } finally {
       setIsSubmitting(false);
@@ -324,7 +324,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
             )}
             <p className="success-subtext">
               Need an immediate reply? Call or text{' '}
-              <span className="modal-phone-highlight">(646) 404-8118</span> or
+              <span className="modal-phone-highlight">(347) 294-7083</span> or
               email{' '}
               <a
                 href="mailto:info@vaena.org"

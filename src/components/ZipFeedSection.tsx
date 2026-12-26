@@ -40,7 +40,7 @@ export const ZipFeedSection: React.FC = () => {
       setError(
         err instanceof LeadError
           ? err.message
-          : "That didn't go through. Text (646) 404-8118 and we will set you up."
+          : "That didn't go through. Text (347) 294-7083 and we will set you up."
       );
     } finally {
       setBusy(false);

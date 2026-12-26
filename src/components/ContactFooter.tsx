@@ -51,7 +51,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
 
         <div className="contact-meta-row">
           <p className="contact-copy">
-            &copy; 2026 Vaena &middot; Queens, NY &middot; (646) 404-8118 &middot;{' '}
+            &copy; 2026 Vaena &middot; Queens, NY &middot; (347) 294-7083 &middot;{' '}
             <a href="mailto:info@vaena.org" className="contact-email-link">
               info@vaena.org
             </a>

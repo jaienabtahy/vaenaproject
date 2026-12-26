@@ -29,7 +29,7 @@ export class ErrorBoundary extends React.Component<
             <h2>Something went wrong</h2>
             <p>
               We couldn&apos;t complete that request cleanly. You can reload the
-              page, text us at (646) 404-8118, or email{' '}
+              page, text us at (347) 294-7083, or email{' '}
               <a
                 href="mailto:info@vaena.org"
                 className="modal-phone-highlight modal-inline-link"
@@ -47,10 +47,10 @@ export class ErrorBoundary extends React.Component<
                 Reload Page
               </button>
               <a
-                href="sms:+16464048118?&body=Hi%20Vaena%2C%20interested%20in%20a%20free%20audit."
+                href="sms:+13472947083?&body=Hi%20Vaena%2C%20interested%20in%20a%20free%20audit."
                 className="button lets-talk-button"
               >
-                Text (646) 404-8118
+                Text (347) 294-7083
               </a>
             </div>
           </div>

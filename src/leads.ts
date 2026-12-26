@@ -7,7 +7,7 @@ import { AuditFormData, ZipTrialData } from './types';
 export class LeadError extends Error {}
 
 const FALLBACK =
-  'Text (646) 404-8118 or email info@vaena.org and we will get right back to you.';
+  'Text (347) 294-7083 or email info@vaena.org and we will get right back to you.';
 
 function toLeadError(error: unknown): LeadError {
   const msg = error instanceof Error ? error.message : String(error);
