@@ -34,7 +34,7 @@ export const ProcessSection: React.FC = () => {
       className={`ed-section reveal-block ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="ed-container">
-        <SectionMarker number={4} label="HOW IT WORKS" />
+        <SectionMarker number={5} label="HOW IT WORKS" />
 
         <h2 className="ed-heading">
           HOW IT <span className="ed-italic">works</span>

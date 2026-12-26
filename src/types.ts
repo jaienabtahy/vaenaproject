@@ -3,7 +3,7 @@ export interface ServiceBlock {
   name: string;
   summary: string;
   tags: string[];
-  visualType: 'find' | 'catch' | 'show';
+  visualType: 'find' | 'catch' | 'show' | 'grow';
 }
 
 export type IndustryId =

@@ -7,9 +7,10 @@ interface NavSection {
 
 const NAV_SECTIONS: NavSection[] = [
   { id: 'hero', label: 'OVERVIEW' },
+  { id: 'problem', label: 'PROBLEM' },
   { id: 'services', label: 'SERVICES' },
+  { id: 'industries', label: 'INDUSTRIES' },
   { id: 'realtors', label: 'REALTORS' },
-  { id: 'results', label: 'RESULTS' },
   { id: 'process', label: 'PROCESS' },
   { id: 'about', label: 'ABOUT' },
   { id: 'contact', label: 'CONTACT' },

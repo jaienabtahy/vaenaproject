@@ -12,7 +12,7 @@ export const AboutSection: React.FC = () => {
       className={`ed-section reveal-block ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="ed-container">
-        <SectionMarker number={5} label="ABOUT" />
+        <SectionMarker number={6} label="ABOUT" />
 
         <h2 className="ed-heading">
           MADE IN <span className="ed-italic">queens</span>

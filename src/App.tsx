@@ -1,9 +1,10 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { ProblemSection } from './components/ProblemSection';
 import { ServicesSection } from './components/ServicesSection';
+import { IndustriesSection } from './components/IndustriesSection';
 import { ZipFeedSection } from './components/ZipFeedSection';
-import { ProofSection } from './components/ProofSection';
 import { ProcessSection } from './components/ProcessSection';
 import { AboutSection } from './components/AboutSection';
 import { Marquee } from './components/Marquee';
@@ -32,9 +33,10 @@ export const App: React.FC = () => {
       <Hero onOpenAudit={openAuditModal} />
 
       <div className="ed-main">
+        <ProblemSection />
         <ServicesSection />
+        <IndustriesSection />
         <ZipFeedSection />
-        <ProofSection />
         <ProcessSection />
         <AboutSection />
         <Marquee />

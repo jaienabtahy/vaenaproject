@@ -24,7 +24,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
       className={`contact-footer reveal-block ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="ed-container">
-        <SectionMarker number={6} label="CONTACT" />
+        <SectionMarker number={7} label="CONTACT" />
 
         <h2 className="ed-heading contact-heading">
           LET&apos;S <span className="ed-italic">talk</span>.
@@ -57,14 +57,17 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
             </a>
           </p>
           <nav className="contact-links" aria-label="Footer navigation">
+            <a href="#problem" className="contact-nav-link">
+              Problem
+            </a>
             <a href="#services" className="contact-nav-link">
               Services
             </a>
+            <a href="#industries" className="contact-nav-link">
+              Industries
+            </a>
             <a href="#realtors" className="contact-nav-link">
               Realtors
-            </a>
-            <a href="#results" className="contact-nav-link">
-              Results
             </a>
             <a href="#process" className="contact-nav-link">
               Process

@@ -55,7 +55,7 @@ export const ZipFeedSection: React.FC = () => {
     >
       <div className="ed-container zip-grid">
         <div className="zip-copy">
-          <SectionMarker number={2} label="FOR REALTORS" />
+          <SectionMarker number={4} label="FOR REALTORS" />
           <h2 className="ed-heading">
             KNOW YOUR <span className="ed-italic">zip</span> FIRST.
           </h2>

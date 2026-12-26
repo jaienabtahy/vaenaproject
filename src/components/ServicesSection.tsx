@@ -6,24 +6,31 @@ import { ServiceBlock } from '../types';
 const serviceBlocks: ServiceBlock[] = [
   {
     number: '01',
-    name: 'GOOGLE + IG',
-    summary: 'Get found on Google Maps and look legit on Instagram.',
-    tags: ['Google Business Profile', 'Reviews', 'Instagram posts', 'Local search'],
+    name: 'FIND',
+    summary: 'We bring new clients to you.',
+    tags: ['Instagram content', 'Local ads', 'Lead capture', 'Landing pages'],
     visualType: 'find',
   },
   {
     number: '02',
-    name: 'WEBSITES',
-    summary: 'A fast, phone-first site that turns visitors into calls.',
-    tags: ['Mobile-first', 'Lead forms', 'Landing pages', 'Hosting'],
-    visualType: 'show',
+    name: 'CATCH',
+    summary: 'Nobody slips through the cracks.',
+    tags: ['AI call agent', 'Instant text-back', 'Auto booking', 'Reminders'],
+    visualType: 'catch',
   },
   {
     number: '03',
-    name: 'AI AGENT',
-    summary: 'Every call answered and every lead followed up, day or night.',
-    tags: ['AI call agent', 'Instant text-back', 'Lead capture', 'Auto booking'],
-    visualType: 'catch',
+    name: 'SHOW',
+    summary: 'Look as good online as your work really is.',
+    tags: ['Websites', 'Google profile', 'Instagram', 'Reviews'],
+    visualType: 'show',
+  },
+  {
+    number: '04',
+    name: 'GROW',
+    summary: 'Digital marketing that keeps new customers coming every month.',
+    tags: ['Social media management', 'Paid ads', 'Email campaigns', 'SEO'],
+    visualType: 'grow',
   },
 ];
 
@@ -82,6 +89,38 @@ const ServiceMiniIcon: React.FC<{
               />
             ))}
           </g>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === 'grow') {
+    const bars = [0.3, 0.48, 0.66, 0.84, 1];
+    return (
+      <div
+        ref={iconRef}
+        className={`service-mini-icon service-mini-grow ${isActive ? 'is-active' : ''}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 48 48" className="svc-mini-svg" fill="none">
+          {bars.map((scale, idx) => (
+            <g key={idx} transform={`translate(${10 + idx * 7}, 38)`}>
+              <line
+                x1="0"
+                y1="-26"
+                x2="0"
+                y2="0"
+                vectorEffect="non-scaling-stroke"
+                className={`mini-grow-bar ${idx >= 3 ? 'is-focal' : ''}`}
+                style={
+                  {
+                    '--bar-scale': scale,
+                    '--bar-delay': `${idx * 0.25}s`,
+                  } as React.CSSProperties
+                }
+              />
+            </g>
+          ))}
         </svg>
       </div>
     );
@@ -280,14 +319,14 @@ export const ServicesSection: React.FC = () => {
       className={`ed-section reveal-block ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="ed-container">
-        <SectionMarker number={1} label="WHAT WE DO" />
+        <SectionMarker number={2} label="WHAT WE DO" />
 
         <h2 className="ed-heading">
           WHAT WE <span className="ed-italic">do</span>
         </h2>
 
         <p className="ed-subline">
-          Three services for NYC small businesses. Pick one or run all three.
+          Four building blocks. We pick the right ones for your business.
         </p>
 
         <div className="service-rows">
