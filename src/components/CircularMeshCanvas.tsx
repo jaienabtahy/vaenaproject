@@ -71,36 +71,65 @@ export const CircularMeshCanvas: React.FC = () => {
     const baseProfile = new Float32Array(totalVertices);
     const wingMask = new Float32Array(totalVertices);
 
-    for (let i = 0; i < ringCount; i++) {
-      const ringFrac = i / (ringCount - 1);
-      const wingWeight = 0.25 + 0.75 * Math.pow(ringFrac, 0.72);
+    // Wing pose: 0 = folded down like the Vaena logo, 1 = fully open (original pose).
+    // The moth starts folded and opens its wings once when the page loads.
+    const OPEN_SECONDS = 2.4;
+    const OPEN_DELAY = 0.35;
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let openAmount = reduceMotion ? 1 : 0;
+    let profilePose = -1;
 
-      for (let j = 0; j < spokeCount; j++) {
-        const t = (j / spokeCount) * Math.PI * 2;
-        const alpha = t <= Math.PI ? t : 2 * Math.PI - t;
+    // Folded pose matches the logo on the business card: forewings drooping down
+    // and out, small hindwings tucked beside the abdomen.
+    const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+    const wingCenters = (open: number) => ({
+      fore: lerp(2.32, 0.96, open),
+      apex: lerp(2.22, 0.84, open),
+      hind: lerp(2.74, 1.84, open),
+      foreAmp: lerp(1.25, 1.56, open),
+      hindAmp: lerp(0.68, 1.04, open),
+      hindWidth: lerp(0.26, 0.33, open),
+    });
 
-        const forewing = Math.exp(-Math.pow((alpha - 0.96) / 0.37, 2)) * 1.56;
-        const apex = Math.exp(-Math.pow((alpha - 0.84) / 0.16, 2)) * 0.36;
-        const hindwing = Math.exp(-Math.pow((alpha - 1.84) / 0.33, 2)) * 1.04;
-        const abdomen = Math.exp(-Math.pow((alpha - Math.PI) / 0.30, 2)) * 0.42;
-        const bodyBase = 0.35 + 0.14 * Math.cos(alpha) + 0.08 * Math.cos(2 * alpha);
-        const antennaBase = Math.exp(-Math.pow((alpha - 0.16) / 0.07, 2)) * 0.18;
+    const computeProfile = (open: number) => {
+      const c = wingCenters(open);
+      for (let i = 0; i < ringCount; i++) {
+        const ringFrac = i / (ringCount - 1);
+        const wingWeight = 0.25 + 0.75 * Math.pow(ringFrac, 0.72);
 
-        const wings = (forewing + apex + hindwing) * wingWeight;
-        const antSpread = antennaBase * Math.pow(ringFrac, 0.5);
-        const abdomenSpread = abdomen * (0.45 + 0.55 * ringFrac);
+        for (let j = 0; j < spokeCount; j++) {
+          const t = (j / spokeCount) * Math.PI * 2;
+          const alpha = t <= Math.PI ? t : 2 * Math.PI - t;
 
-        const idx = i * spokeCount + j;
-        baseProfile[idx] = (bodyBase + wings + antSpread + abdomenSpread) / 1.60;
-        wingMask[idx] = Math.min(1, (forewing + apex + hindwing) * 0.65);
+          const forewing = Math.exp(-Math.pow((alpha - c.fore) / 0.37, 2)) * c.foreAmp;
+          const apex = Math.exp(-Math.pow((alpha - c.apex) / 0.16, 2)) * 0.36;
+          const hindwing = Math.exp(-Math.pow((alpha - c.hind) / c.hindWidth, 2)) * c.hindAmp;
+          const abdomen = Math.exp(-Math.pow((alpha - Math.PI) / 0.30, 2)) * 0.42;
+          const bodyBase = 0.35 + 0.14 * Math.cos(alpha) + 0.08 * Math.cos(2 * alpha);
+          const antennaBase = Math.exp(-Math.pow((alpha - 0.16) / 0.07, 2)) * 0.18;
+
+          const wings = (forewing + apex + hindwing) * wingWeight;
+          const antSpread = antennaBase * Math.pow(ringFrac, 0.5);
+          const abdomenSpread = abdomen * (0.45 + 0.55 * ringFrac);
+
+          const idx = i * spokeCount + j;
+          baseProfile[idx] = (bodyBase + wings + antSpread + abdomenSpread) / 1.60;
+          wingMask[idx] = Math.min(1, (forewing + apex + hindwing) * 0.65);
+        }
       }
-    }
+      profilePose = open;
+    };
+
+    computeProfile(openAmount);
 
     const getOuterMothRadius = (t: number, maxRadius: number) => {
+      const c = wingCenters(openAmount);
       const alpha = t <= Math.PI ? t : 2 * Math.PI - t;
-      const forewing = Math.exp(-Math.pow((alpha - 0.96) / 0.37, 2)) * 1.56;
-      const apex = Math.exp(-Math.pow((alpha - 0.84) / 0.16, 2)) * 0.36;
-      const hindwing = Math.exp(-Math.pow((alpha - 1.84) / 0.33, 2)) * 1.04;
+      const forewing = Math.exp(-Math.pow((alpha - c.fore) / 0.37, 2)) * c.foreAmp;
+      const apex = Math.exp(-Math.pow((alpha - c.apex) / 0.16, 2)) * 0.36;
+      const hindwing = Math.exp(-Math.pow((alpha - c.hind) / c.hindWidth, 2)) * c.hindAmp;
       const abdomen = Math.exp(-Math.pow((alpha - Math.PI) / 0.30, 2)) * 0.42;
       const bodyBase = 0.35 + 0.14 * Math.cos(alpha) + 0.08 * Math.cos(2 * alpha);
       return (maxRadius * (bodyBase + forewing + apex + hindwing + abdomen)) / 1.60;
@@ -113,6 +142,13 @@ export const CircularMeshCanvas: React.FC = () => {
       const dt = Math.min((now - lastTime) * 0.001, 0.04);
       lastTime = now;
       elapsed += dt;
+
+      if (openAmount < 1) {
+        const raw = Math.min(1, Math.max(0, (elapsed - OPEN_DELAY) / OPEN_SECONDS));
+        // ease in-out so the wings lift smoothly and settle softly
+        openAmount = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+      }
+      if (openAmount !== profilePose) computeProfile(openAmount);
 
       ctx.clearRect(0, 0, width, height);
 
