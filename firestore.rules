@@ -100,6 +100,30 @@ service cloud.firestore {
       allow delete: if isValidId(requestId) && isAdmin();
     }
 
+    function isValidZipTrial(data) {
+      return data.keys().hasAll(['phone', 'zip', 'status', 'createdAt'])
+        && data.keys().hasOnly(['phone', 'zip', 'status', 'createdAt'])
+        && data.phone is string && data.phone.size() >= 10 && data.phone.size() <= 30
+        && data.zip is string && data.zip.matches('^[0-9]{5}$')
+        && data.status is string && data.status in ['new', 'contacted', 'active', 'archived']
+        && data.createdAt is timestamp;
+    }
+
+    // Realtor ZIP feed trial signups from the site (phone + ZIP only).
+    match /zipFeedTrials/{trialId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(trialId)
+        && isValidZipTrial(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(trialId)
+        && isValidZipTrial(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(trialId) && isAdmin();
+    }
+
     match /admins/{adminId} {
       allow get: if isValidId(adminId) && isAdmin();
       allow list: if isAdmin();

@@ -43,3 +43,8 @@ export interface AuditRequestRecord extends AuditFormData {
   status: AuditRequestStatus;
   createdAtMs: number | null;
 }
+
+export interface ZipTrialData {
+  phone: string;
+  zip: string;
+}

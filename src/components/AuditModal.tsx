@@ -1,12 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { FirebaseError } from 'firebase/app';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import {
-  AUDIT_VALIDATION,
-  OperationType,
-  db,
-  handleFirestoreError,
-} from '../firebase';
+import { AUDIT_VALIDATION } from '../validation';
+import { LeadError, submitAuditRequest } from '../leads';
+import { IS_PREVIEW } from '../config';
 import { AuditFormData } from '../types';
 
 interface AuditModalProps {
@@ -31,11 +26,6 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
   const [submittedSnapshot, setSubmittedSnapshot] =
     useState<AuditFormData | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [fatalError, setFatalError] = useState<Error | null>(null);
-
-  if (fatalError) {
-    throw fatalError;
-  }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -132,19 +122,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
     setIsSubmitting(true);
 
     try {
-      await addDoc(collection(db, 'auditRequests'), {
-        fullName,
-        email,
-        phone,
-        businessName,
-        primaryChallenge: formData.primaryChallenge,
-        industry: formData.industry,
-        notes,
-        status: 'new',
-        createdAt: serverTimestamp(),
-      });
-
-      const savedCopy: AuditFormData = {
+      const cleaned: AuditFormData = {
         ...formData,
         fullName,
         email,
@@ -152,29 +130,16 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
         businessName,
         notes,
       };
-      setSubmittedSnapshot(savedCopy);
+      await submitAuditRequest(cleaned);
+      setSubmittedSnapshot(cleaned);
       setSubmitted(true);
       setFormData(INITIAL_FORM_DATA);
     } catch (error) {
-      if (
-        error instanceof FirebaseError &&
-        (error.code === 'unavailable' ||
-          error.message.includes('the client is offline'))
-      ) {
-        setErrorMessage(
-          'Unable to submit while offline. Please try again, text (646) 404-8118, or email info@vaena.org.'
-        );
-      } else {
-        try {
-          handleFirestoreError(error, OperationType.CREATE, 'auditRequests');
-        } catch (wrappedError) {
-          setFatalError(
-            wrappedError instanceof Error
-              ? wrappedError
-              : new Error(String(wrappedError))
-          );
-        }
-      }
+      setErrorMessage(
+        error instanceof LeadError
+          ? error.message
+          : "That didn't go through. Text (646) 404-8118 or email info@vaena.org and we will get right back to you."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -352,6 +317,11 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose }) => {
               {summaryData.industry}) has been saved and our team will reach out
               shortly.
             </p>
+            {IS_PREVIEW && (
+              <p className="success-subtext preview-note">
+                Preview only: nothing was sent or saved.
+              </p>
+            )}
             <p className="success-subtext">
               Need an immediate reply? Call or text{' '}
               <span className="modal-phone-highlight">(646) 404-8118</span> or

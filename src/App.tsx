@@ -1,15 +1,23 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { ProblemSection } from './components/ProblemSection';
 import { ServicesSection } from './components/ServicesSection';
-import { IndustriesSection } from './components/IndustriesSection';
+import { ZipFeedSection } from './components/ZipFeedSection';
+import { ProofSection } from './components/ProofSection';
 import { ProcessSection } from './components/ProcessSection';
 import { AboutSection } from './components/AboutSection';
 import { Marquee } from './components/Marquee';
 import { ContactFooter } from './components/ContactFooter';
 import { AuditModal } from './components/AuditModal';
-import { AdminLeadsModal } from './components/AdminLeadsModal';
+import { MobileActionBar } from './components/MobileActionBar';
+import { IS_PREVIEW } from './config';
+
+// The team lead list loads only when opened, and never in the preview build.
+const AdminLeadsModal = IS_PREVIEW
+  ? null
+  : lazy(() =>
+      import('./components/AdminLeadsModal').then((m) => ({ default: m.AdminLeadsModal }))
+    );
 
 export const App: React.FC = () => {
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
@@ -24,9 +32,9 @@ export const App: React.FC = () => {
       <Hero onOpenAudit={openAuditModal} />
 
       <div className="ed-main">
-        <ProblemSection />
         <ServicesSection />
-        <IndustriesSection />
+        <ZipFeedSection />
+        <ProofSection />
         <ProcessSection />
         <AboutSection />
         <Marquee />
@@ -36,11 +44,14 @@ export const App: React.FC = () => {
         />
       </div>
 
+      <MobileActionBar />
+
       <AuditModal isOpen={isAuditModalOpen} onClose={closeAuditModal} />
-      <AdminLeadsModal
-        isOpen={isAdminModalOpen}
-        onClose={() => setIsAdminModalOpen(false)}
-      />
+      {AdminLeadsModal && isAdminModalOpen && (
+        <Suspense fallback={null}>
+          <AdminLeadsModal isOpen onClose={() => setIsAdminModalOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -7,9 +7,9 @@ interface NavSection {
 
 const NAV_SECTIONS: NavSection[] = [
   { id: 'hero', label: 'OVERVIEW' },
-  { id: 'problem', label: 'PROBLEM' },
   { id: 'services', label: 'SERVICES' },
-  { id: 'industries', label: 'INDUSTRIES' },
+  { id: 'realtors', label: 'REALTORS' },
+  { id: 'results', label: 'RESULTS' },
   { id: 'process', label: 'PROCESS' },
   { id: 'about', label: 'ABOUT' },
   { id: 'contact', label: 'CONTACT' },
@@ -164,7 +164,7 @@ export const Header: React.FC = () => {
           >
             {!logoError ? (
               <img
-                src="/images/vaena-logo.png"
+                src={`${import.meta.env.BASE_URL}images/vaena-logo.png`}
                 alt="Vaena Logo"
                 className="logo-img"
                 onError={() => setLogoError(true)}

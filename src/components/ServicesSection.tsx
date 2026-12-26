@@ -6,24 +6,24 @@ import { ServiceBlock } from '../types';
 const serviceBlocks: ServiceBlock[] = [
   {
     number: '01',
-    name: 'FIND',
-    summary: 'We bring new clients to you.',
-    tags: ['Instagram content', 'Local ads', 'Lead capture', 'Landing pages'],
+    name: 'GOOGLE + IG',
+    summary: 'Get found on Google Maps and look legit on Instagram.',
+    tags: ['Google Business Profile', 'Reviews', 'Instagram posts', 'Local search'],
     visualType: 'find',
   },
   {
     number: '02',
-    name: 'CATCH',
-    summary: 'Nobody slips through the cracks.',
-    tags: ['AI call agent', 'Instant text-back', 'Auto booking', 'Reminders'],
-    visualType: 'catch',
+    name: 'WEBSITES',
+    summary: 'A fast, phone-first site that turns visitors into calls.',
+    tags: ['Mobile-first', 'Lead forms', 'Landing pages', 'Hosting'],
+    visualType: 'show',
   },
   {
     number: '03',
-    name: 'SHOW',
-    summary: 'Look as good online as your work really is.',
-    tags: ['Websites', 'Google profile', 'Instagram', 'Reviews'],
-    visualType: 'show',
+    name: 'AI AGENT',
+    summary: 'Every call answered and every lead followed up, day or night.',
+    tags: ['AI call agent', 'Instant text-back', 'Lead capture', 'Auto booking'],
+    visualType: 'catch',
   },
 ];
 
@@ -280,14 +280,14 @@ export const ServicesSection: React.FC = () => {
       className={`ed-section reveal-block ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="ed-container">
-        <SectionMarker number={2} label="WHAT WE DO" />
+        <SectionMarker number={1} label="WHAT WE DO" />
 
         <h2 className="ed-heading">
           WHAT WE <span className="ed-italic">do</span>
         </h2>
 
         <p className="ed-subline">
-          Three building blocks. We pick the right ones for your business.
+          Three services for NYC small businesses. Pick one or run all three.
         </p>
 
         <div className="service-rows">

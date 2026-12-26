@@ -1,15 +1,13 @@
 import React from 'react';
 import { SectionMarker } from './SectionMarker';
 import { useReveal } from '../hooks/useReveal';
+import { IS_PREVIEW, SMS_LINK, TEL_LINK } from '../config';
 
 interface ContactFooterProps {
   onOpenAudit: () => void;
   onOpenAdmin: () => void;
 }
 
-const SMS_LINK =
-  'sms:+16464048118?&body=Hi%20Vaena%2C%20interested%20in%20a%20free%20audit.';
-const TEL_LINK = 'tel:+16464048118';
 const EMAIL_LINK =
   'mailto:info@vaena.org?subject=Free%20Operational%20Audit%20Inquiry';
 
@@ -53,20 +51,20 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
 
         <div className="contact-meta-row">
           <p className="contact-copy">
-            &copy; 2026 Vaena &middot; Queens, NY &middot;{' '}
+            &copy; 2026 Vaena &middot; Queens, NY &middot; (646) 404-8118 &middot;{' '}
             <a href="mailto:info@vaena.org" className="contact-email-link">
               info@vaena.org
             </a>
           </p>
           <nav className="contact-links" aria-label="Footer navigation">
-            <a href="#problem" className="contact-nav-link">
-              Problem
-            </a>
             <a href="#services" className="contact-nav-link">
               Services
             </a>
-            <a href="#industries" className="contact-nav-link">
-              Industries
+            <a href="#realtors" className="contact-nav-link">
+              Realtors
+            </a>
+            <a href="#results" className="contact-nav-link">
+              Results
             </a>
             <a href="#process" className="contact-nav-link">
               Process
@@ -74,13 +72,15 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
             <a href="#about" className="contact-nav-link">
               About
             </a>
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="contact-nav-link contact-nav-button"
-            >
-              Team
-            </button>
+            {!IS_PREVIEW && (
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="contact-nav-link contact-nav-button"
+              >
+                Team
+              </button>
+            )}
           </nav>
         </div>
       </div>
