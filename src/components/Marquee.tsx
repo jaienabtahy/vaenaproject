@@ -14,7 +14,9 @@ const MarqueeGroup: React.FC<{ hidden?: boolean }> = ({ hidden = false }) => (
   <div className="marquee-group" aria-hidden={hidden || undefined}>
     {MARQUEE_ITEMS.map((item, idx) => (
       <React.Fragment key={`${item}-${idx}`}>
-        <span className="marquee-word">{item}</span>
+        <span className={`marquee-word ${idx % 2 ? 'marquee-word-italic' : ''}`}>
+          {idx % 2 ? item.toLowerCase() : item}
+        </span>
         <span className="marquee-dot" aria-hidden="true" />
       </React.Fragment>
     ))}
