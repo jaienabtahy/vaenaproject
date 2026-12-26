@@ -6,6 +6,10 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
+  const goToRealtors = () => {
+    document.getElementById('realtors')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <main id="hero" className="hero-section">
       {/* White pulsing reactive moth mesh background with bio-synthetic AI agent vibe */}
@@ -20,6 +24,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
           className="button lets-talk-button"
         >
           Book Your Free Audit
+        </button>
+        <button type="button" onClick={goToRealtors} className="hero-secondary-link">
+          Realtor? Try our free ZIP feed
         </button>
       </div>
 

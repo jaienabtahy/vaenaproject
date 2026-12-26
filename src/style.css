@@ -2199,7 +2199,26 @@ main.hero-section::after {
   }
 }
 
-/* ===== Dec 2026 additions: GROW icon, ZIP feed, phone action bar ===== */
+/* ===== Dec 2026 additions: realtor hero link, GROW icon, ZIP feed, phone action bar ===== */
+.hero-secondary-link {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  padding: 8px 4px;
+  color: #cccccc;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-secondary-link:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
 .mini-grow-bar {
   stroke: rgba(255, 255, 255, 0.25);
   stroke-width: 1;
