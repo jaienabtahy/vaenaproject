@@ -29,7 +29,8 @@ interface AdminLeadsModalProps {
   onClose: () => void;
 }
 
-const ADMIN_EMAIL = 'TareqAlam94@gmail.com';
+// Accounts that may open the lead list (must match firestore.rules).
+const ADMIN_EMAILS = ['jaienabtahy@gmail.com', 'tareqalam94@gmail.com'];
 const STATUS_OPTIONS: AuditRequestStatus[] = [
   'new',
   'contacted',
@@ -53,7 +54,9 @@ export const AdminLeadsModal: React.FC<AdminLeadsModalProps> = ({
   }
 
   const isAuthorizedAdmin = Boolean(
-    user && user.emailVerified && user.email === ADMIN_EMAIL
+    user &&
+      user.emailVerified &&
+      ADMIN_EMAILS.includes((user.email || '').toLowerCase())
   );
 
   useEffect(() => {
