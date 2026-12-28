@@ -34,6 +34,25 @@ const serviceBlocks: ServiceBlock[] = [
   },
 ];
 
+const marketingPlan = [
+  {
+    name: 'Social media',
+    detail: 'Posts made and scheduled for you every month, in your brand\'s look.',
+  },
+  {
+    name: 'Paid ads',
+    detail: 'Google and Instagram ads aimed at the neighborhoods you serve. You set the budget.',
+  },
+  {
+    name: 'Email & text campaigns',
+    detail: 'Offers and reminders that bring past customers back through the door.',
+  },
+  {
+    name: 'SEO & Google profile',
+    detail: 'Show up when people nearby search for what you do.',
+  },
+];
+
 const ServiceMiniIcon: React.FC<{
   type: ServiceBlock['visualType'];
   isActive: boolean;
@@ -333,6 +352,29 @@ export const ServicesSection: React.FC = () => {
           {serviceBlocks.map((block) => (
             <ServiceRow key={block.number} block={block} />
           ))}
+        </div>
+
+        <div className="mkt-plan">
+          <h3 className="mkt-plan-title">
+            Marketing, <span className="ed-italic">every month.</span>
+          </h3>
+          <p className="ed-subline mkt-plan-sub">
+            Add GROW and we run your marketing for you, month after month, so new
+            customers keep finding you.
+          </p>
+          <div className="mkt-plan-grid">
+            {marketingPlan.map((item, idx) => (
+              <div key={item.name} className="ed-glass-card mkt-card">
+                <span className="mkt-card-num">{String(idx + 1).padStart(2, '0')}</span>
+                <h4 className="mkt-card-name">{item.name}</h4>
+                <p className="mkt-card-detail">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mkt-plan-report">
+            Every month you get a simple report: what we posted, what the ads cost and
+            how many people reached out.
+          </p>
         </div>
       </div>
     </section>
