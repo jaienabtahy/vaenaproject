@@ -328,7 +328,7 @@ const ServiceRow: React.FC<{ block: ServiceBlock }> = ({ block }) => {
   );
 };
 
-export const ServicesSection: React.FC = () => {
+export const ServicesSection: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAudit }) => {
   const { ref, isVisible } = useReveal<HTMLElement>();
 
   return (
@@ -377,11 +377,19 @@ export const ServicesSection: React.FC = () => {
           </p>
         </div>
 
-        <p className="afford-note">
-          Premium quality at small-business prices. Websites and marketing from a local
-          NYC team you can text or meet, starting with a free audit, and only the pieces
-          you need.
-        </p>
+        <div className="ed-glass-card afford-callout">
+          <h3 className="mkt-plan-title">
+            Premium work, <span className="ed-italic">small-business prices.</span>
+          </h3>
+          <p className="afford-callout-text">
+            Our websites and marketing look high end, but you don&apos;t need thousands of
+            dollars to get them. You work with a local NYC team you can text or meet, you
+            start with a free audit, and you only pay for the pieces you need.
+          </p>
+          <button type="button" onClick={onOpenAudit} className="afford-callout-btn">
+            Book your free audit
+          </button>
+        </div>
       </div>
     </section>
   );

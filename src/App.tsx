@@ -34,7 +34,7 @@ export const App: React.FC = () => {
 
       <div className="ed-main">
         <ProblemSection />
-        <ServicesSection />
+        <ServicesSection onOpenAudit={openAuditModal} />
         <IndustriesSection />
         <ZipFeedSection />
         <ProcessSection />
