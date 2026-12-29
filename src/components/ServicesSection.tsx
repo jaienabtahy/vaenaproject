@@ -65,7 +65,7 @@ const affordPoints = [
   },
   {
     name: 'Only what you need',
-    detail: 'No giant package. We pick the building blocks that fit your business and your budget.',
+    detail: 'A website, marketing, or both. No giant package, just the pieces that fit your business and your budget.',
   },
 ];
 
@@ -395,10 +395,12 @@ export const ServicesSection: React.FC = () => {
 
         <div className="afford-band">
           <h3 className="mkt-plan-title">
-            Agency results, <span className="ed-italic">small-business prices.</span>
+            Premium quality, <span className="ed-italic">affordable prices.</span>
           </h3>
           <p className="ed-subline mkt-plan-sub">
-            You don&apos;t need thousands of dollars to get real marketing.
+            Websites and marketing that look high end, priced for small businesses.
+            Agency results without the agency bill, so you don&apos;t need thousands of
+            dollars to get either.
           </p>
           <div className="afford-grid">
             {affordPoints.map((pt) => (
