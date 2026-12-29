@@ -379,12 +379,12 @@ export const ServicesSection: React.FC<{ onOpenAudit: () => void }> = ({ onOpenA
 
         <div className="ed-glass-card afford-callout">
           <h3 className="mkt-plan-title">
-            Premium work, <span className="ed-italic">small-business prices.</span>
+            Premium work, <span className="ed-italic">within reach.</span>
           </h3>
           <p className="afford-callout-text">
-            Our websites and marketing look high end, but you don&apos;t need thousands of
-            dollars to get them. You work with a local NYC team you can text or meet, you
-            start with a free audit, and you only pay for the pieces you need.
+            Every website and marketing plan gets the same high-end design and care.
+            It&apos;s all part of one package, priced for small businesses, from a local NYC
+            team you can text or meet. It starts with a free audit.
           </p>
           <button type="button" onClick={onOpenAudit} className="afford-callout-btn">
             Book your free audit
