@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { SectionMarker } from './SectionMarker';
 import { useReveal } from '../hooks/useReveal';
 import { ServiceBlock } from '../types';
-import { PHONE_DISPLAY, SMS_LINK } from '../config';
 
 const serviceBlocks: ServiceBlock[] = [
   {
@@ -51,21 +50,6 @@ const marketingPlan = [
   {
     name: 'SEO & Google profile',
     detail: 'Show up when people nearby search for what you do.',
-  },
-];
-
-const affordPoints = [
-  {
-    name: 'A local NYC team',
-    detail: 'Text us, call us, or meet us in person. Same city, same time zone.',
-  },
-  {
-    name: 'Try it free first',
-    detail: 'Start with a free audit of your business, or the free ZIP feed trial if you\'re a realtor.',
-  },
-  {
-    name: 'Only what you need',
-    detail: 'A website, marketing, or both. No giant package, just the pieces that fit your business and your budget.',
   },
 ];
 
@@ -393,27 +377,11 @@ export const ServicesSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="afford-band">
-          <h3 className="mkt-plan-title">
-            Premium quality, <span className="ed-italic">affordable prices.</span>
-          </h3>
-          <p className="ed-subline mkt-plan-sub">
-            Websites and marketing that look high end, priced for small businesses.
-            Agency results without the agency bill, so you don&apos;t need thousands of
-            dollars to get either.
-          </p>
-          <div className="afford-grid">
-            {affordPoints.map((pt) => (
-              <div key={pt.name} className="afford-item">
-                <h4 className="mkt-card-name">{pt.name}</h4>
-                <p className="mkt-card-detail">{pt.detail}</p>
-              </div>
-            ))}
-          </div>
-          <a className="afford-link" href={SMS_LINK}>
-            Text {PHONE_DISPLAY} to ask what it would cost you
-          </a>
-        </div>
+        <p className="afford-note">
+          Premium quality at small-business prices. Websites and marketing from a local
+          NYC team you can text or meet, starting with a free audit, and only the pieces
+          you need.
+        </p>
       </div>
     </section>
   );

@@ -2436,43 +2436,11 @@ main.hero-section::after {
   }
 }
 
-/* Affordability band under the marketing plan */
-.afford-band {
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 1px solid var(--divider);
-}
-
-.afford-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.afford-item {
-  padding-left: 16px;
-  border-left: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.afford-link {
-  display: inline-block;
-  margin-top: 28px;
-  padding: 12px 20px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #ffffff;
+/* Affordability note: one quiet line under the marketing plan */
+.afford-note {
+  margin-top: 10px;
   font-size: 14px;
-  text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.afford-link:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-@media (min-width: 900px) {
-  .afford-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  line-height: 1.5;
+  color: #aaaaaa;
+  max-width: 34rem;
 }
