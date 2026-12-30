@@ -2478,3 +2478,69 @@ main.hero-section::after {
     padding: 44px 48px;
   }
 }
+
+/* Menu fit fix (Dec 30): the pill menu always fits or scrolls with soft edges, never cuts off */
+.pill-nav-bar::before,
+.pill-nav-bar::after {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pill-nav-bar.fade-left::before,
+.pill-nav-bar.fade-right::after {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .nav-inner {
+    grid-template-columns: minmax(46px, auto) minmax(0, 1fr) 46px;
+    padding: 14px 24px;
+    gap: 16px;
+  }
+
+  .pill-nav-outer {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .pill-nav-bar::before,
+  .pill-nav-bar::after {
+    display: block;
+  }
+
+  .pill-nav-track {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 4px 4px;
+  }
+
+  .pill-nav-item {
+    padding: 7px 9px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (min-width: 1100px) {
+  .nav-inner {
+    padding: 14px 50px;
+    gap: 24px;
+  }
+
+  .pill-nav-track {
+    padding: 4px 6px;
+  }
+
+  .pill-nav-item {
+    padding: 7px 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (min-width: 1200px) {
+  .pill-nav-track {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+}

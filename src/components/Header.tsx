@@ -19,6 +19,7 @@ const NAV_SECTIONS: NavSection[] = [
 export const Header: React.FC = () => {
   const [logoError, setLogoError] = useState(false);
   const [activeId, setActiveId] = useState<string>('hero');
+  const [edges, setEdges] = useState({ left: false, right: false });
 
   const headerRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -43,6 +44,42 @@ export const Header: React.FC = () => {
   useEffect(() => {
     centerActivePill(activeId);
   }, [activeId, centerActivePill]);
+
+  // When the menu is wider than the space it has, show soft edge fades and let a mouse
+  // wheel scroll it sideways, so no link is ever silently cut off.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const updateEdges = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const left = max > 1 && track.scrollLeft > 1;
+      const right = max > 1 && track.scrollLeft < max - 1;
+      setEdges((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (max <= 1 || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      track.scrollLeft += e.deltaY;
+    };
+
+    updateEdges();
+    track.addEventListener('scroll', updateEdges, { passive: true });
+    track.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('resize', updateEdges, { passive: true });
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateEdges) : null;
+    ro?.observe(track);
+    if (document.fonts?.ready) document.fonts.ready.then(updateEdges).catch(() => {});
+
+    return () => {
+      track.removeEventListener('scroll', updateEdges);
+      track.removeEventListener('wheel', onWheel);
+      window.removeEventListener('resize', updateEdges);
+      ro?.disconnect();
+    };
+  }, []);
 
   // Determine which section currently occupies the top reading line just below the sticky header
   const syncActiveSection = useCallback(() => {
@@ -180,7 +217,9 @@ export const Header: React.FC = () => {
         </div>
 
         <nav className="pill-nav-outer" aria-label="Page sections">
-          <div className="pill-nav-bar">
+          <div
+            className={`pill-nav-bar ${edges.left ? 'fade-left' : ''} ${edges.right ? 'fade-right' : ''}`}
+          >
             <div className="pill-nav-track" ref={trackRef}>
               {NAV_SECTIONS.map((section) => {
                 const isActive = activeId === section.id;
