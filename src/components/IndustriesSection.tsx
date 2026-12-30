@@ -190,9 +190,9 @@ export const IndustriesSection: React.FC = () => {
         </div>
 
         <p className="industries-tow-note">
-          Run a tow company?{' '}
+          Tow company?{' '}
           <a href={TOW_URL} className="industries-tow-link">
-            See 311 driveway alerts
+            Get 311 driveway alerts the second they come in.
           </a>
         </p>
       </div>
