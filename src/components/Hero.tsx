@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
           Realtor? Try our free ZIP feed
         </button>
         <a href={TOW_URL} className="hero-tertiary-link">
-          Tow company? Get 311 driveway calls instantly. No more watching the screen.
+          Tow company? Get instant 311 driveway alerts.
         </a>
       </div>
 
