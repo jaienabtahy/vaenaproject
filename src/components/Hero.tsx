@@ -1,15 +1,12 @@
 import React from 'react';
 import { CircularMeshCanvas } from './CircularMeshCanvas';
+import { TOW_URL } from '../config';
 
 interface HeroProps {
   onOpenAudit: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
-  const goToTow = () => {
-    document.getElementById('tow')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   const goToRealtors = () => {
     document.getElementById('realtors')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -32,9 +29,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
         <button type="button" onClick={goToRealtors} className="hero-secondary-link">
           Realtor? Try our free ZIP feed
         </button>
-        <button type="button" onClick={goToTow} className="hero-tertiary-link">
+        <a href={TOW_URL} className="hero-tertiary-link">
           Tow company? See 311 driveway alerts
-        </button>
+        </a>
       </div>
 
     </main>

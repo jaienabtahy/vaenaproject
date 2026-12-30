@@ -18,7 +18,15 @@ export default defineConfig(({ mode }) => ({
           ]
         : [],
   },
-  build: mode === 'preview' ? { outDir: 'dist-preview' } : {},
+  build: {
+    ...(mode === 'preview' ? { outDir: 'dist-preview' } : {}),
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        tow: fileURLToPath(new URL('./tow.html', import.meta.url)),
+      },
+    },
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,

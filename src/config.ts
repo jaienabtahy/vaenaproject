@@ -7,3 +7,8 @@ export const SMS_LINK = `sms:${PHONE_E164}?&body=${encodeURIComponent(
   'Hi Vaena, I found you on vaena.org.'
 )}`;
 export const TEL_LINK = `tel:${PHONE_E164}`;
+
+// The tow company page is its own small page, meant for tow.vaena.org.
+// The preview links to it inside the preview. Going live needs the subdomain set up first.
+export const TOW_URL = IS_PREVIEW ? './tow.html' : 'https://tow.vaena.org/';
+export const MAIN_URL = IS_PREVIEW ? './index.html' : 'https://vaena.org/';

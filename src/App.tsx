@@ -5,7 +5,6 @@ import { ProblemSection } from './components/ProblemSection';
 import { ServicesSection } from './components/ServicesSection';
 import { IndustriesSection } from './components/IndustriesSection';
 import { ZipFeedSection } from './components/ZipFeedSection';
-import { TowAlertsSection } from './components/TowAlertsSection';
 import { ProcessSection } from './components/ProcessSection';
 import { AboutSection } from './components/AboutSection';
 import { Marquee } from './components/Marquee';
@@ -38,7 +37,6 @@ export const App: React.FC = () => {
         <ServicesSection onOpenAudit={openAuditModal} />
         <IndustriesSection />
         <ZipFeedSection />
-        <TowAlertsSection />
         <ProcessSection />
         <AboutSection />
         <Marquee />

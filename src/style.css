@@ -2654,3 +2654,83 @@ main.hero-section::after {
     padding-top: 0;
   }
 }
+
+/* Small product pages (tow.vaena.org now, others later) */
+.sub-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sub-nav-back {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #aaaaaa;
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+.sub-nav-back:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.sub-main {
+  padding-top: 70px;
+}
+
+.sub-heading {
+  text-transform: none;
+}
+
+.sub-steps {
+  padding-top: 0;
+}
+
+.sub-steps::before {
+  display: none;
+}
+
+.sub-step-text {
+  color: #dddddd;
+  font-size: 15px;
+}
+
+.sub-footer {
+  padding: 32px 20px 48px;
+  text-align: center;
+  font-size: 13px;
+  color: #777777;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 1100px) {
+  .sub-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .sub-nav-inner {
+    padding: 14px 50px;
+  }
+
+  .sub-main {
+    padding-top: 80px;
+  }
+
+  .ed-section.sub-steps {
+    padding-top: 0;
+  }
+}
+
+a.hero-tertiary-link {
+  display: inline-block;
+  text-decoration: none;
+}
