@@ -1,6 +1,5 @@
 import React from 'react';
 import { CircularMeshCanvas } from './CircularMeshCanvas';
-import { TOW_URL } from '../config';
 
 interface HeroProps {
   onOpenAudit: () => void;
@@ -29,9 +28,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
         <button type="button" onClick={goToRealtors} className="hero-secondary-link">
           Realtor? Try our free ZIP feed
         </button>
-        <a href={TOW_URL} className="hero-tertiary-link">
-          Tow company? See 311 driveway alerts
-        </a>
       </div>
 
     </main>

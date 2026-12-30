@@ -1,7 +1,7 @@
 import React from 'react';
 import { SectionMarker } from './SectionMarker';
 import { useReveal } from '../hooks/useReveal';
-import { IS_PREVIEW, SMS_LINK, TEL_LINK } from '../config';
+import { IS_PREVIEW, SMS_LINK, TEL_LINK, TOW_URL } from '../config';
 
 interface ContactFooterProps {
   onOpenAudit: () => void;
@@ -68,6 +68,9 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
             </a>
             <a href="#realtors" className="contact-nav-link">
               Realtors
+            </a>
+            <a href={TOW_URL} className="contact-nav-link">
+              Tow companies
             </a>
             <a href="#process" className="contact-nav-link">
               Process

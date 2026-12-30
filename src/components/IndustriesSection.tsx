@@ -3,6 +3,7 @@ import { SectionMarker } from './SectionMarker';
 import { PhoneDemoScreen } from './PhoneDemo';
 import { useReveal } from '../hooks/useReveal';
 import { IndustryItem, IndustryId } from '../types';
+import { TOW_URL } from '../config';
 
 const industries: IndustryItem[] = [
   {
@@ -187,6 +188,13 @@ export const IndustriesSection: React.FC = () => {
             </div>
           </div>
         </div>
+
+        <p className="industries-tow-note">
+          Run a tow company?{' '}
+          <a href={TOW_URL} className="industries-tow-link">
+            See 311 driveway alerts
+          </a>
+        </p>
       </div>
     </section>
   );
